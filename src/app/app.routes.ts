@@ -10,12 +10,12 @@ import { ListeOpenStates } from './liste-openstates/liste-openstates';
 import { UserProfile } from './user-profile/user-profile';
 
 export const routes: Routes = [
-    {path: "aiWrappers", component: AIWrappers, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' }},
-    {path: "add-ai-wrapper", component: AddAIWrapper, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' }},
-    {path: "updateAIWrapper/:id", component: UpdateAIWrapper, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' }},
+    {path: "aiWrappers", component: AIWrappers},
+    {path: "add-ai-wrapper", component: AddAIWrapper, canActivate: [canActivateAuthRole], data: { role: 'admin' }},
+    {path: "updateAIWrapper/:id", component: UpdateAIWrapper, canActivate: [canActivateAuthRole], data: { role: 'admin' }},
     {path: "rechercheParTheme", component: RechercheParState},
     {path: "rechercheParNom", component: RechercheParNom},
-    {path: "liste-themes", component: ListeOpenStates, canActivate: [canActivateAuthRole], data: { role: 'ADMIN' }},
+    {path: "liste-themes", component: ListeOpenStates, canActivate: [canActivateAuthRole], data: { role: 'admin' }},
     {path: 'profile', component: UserProfile},
     {path: 'forbidden', component: Forbidden},
 

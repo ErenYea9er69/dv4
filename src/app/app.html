@@ -16,15 +16,16 @@
                         Modèles
                     </a>
                     <ul class="dropdown-menu" aria-labelledby="navbarDropdownModels">
-                        <li><a class="dropdown-item" routerLink="/add-ai-wrapper"
-                            *kaHasRoles="['ADMIN']">Ajouter</a></li>
-                        <li><a class="dropdown-item" routerLink="/aiWrappers"
-                            *kaHasRoles="['ADMIN']">Lister</a></li>
+                        <ng-template [kaHasRoles]="['admin']" [kaHasRolesCheckRealm]="true">
+                            <li><a class="dropdown-item" routerLink="/add-ai-wrapper">Ajouter</a></li>
+                            <li><a class="dropdown-item" routerLink="/aiWrappers">Lister</a></li>
+                        </ng-template>
                         <li><a class="dropdown-item" routerLink="/rechercheParTheme">Recherche Par Catégorie</a>
                         </li>
                         <li><a class="dropdown-item" routerLink="/rechercheParNom">Recherche Par Nom</a></li>
-                        <li><a class="dropdown-item" routerLink="/liste-themes"
-                            *kaHasRoles="['ADMIN']">Gérer Catégories</a></li>
+                        <ng-template [kaHasRoles]="['admin']" [kaHasRolesCheckRealm]="true">
+                            <li><a class="dropdown-item" routerLink="/liste-themes">Gérer Catégories</a></li>
+                        </ng-template>
                     </ul>
                 </li>
             </ul>

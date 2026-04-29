@@ -14,9 +14,14 @@ const isAccessAllowed = async (
     return false;
   }
 
-  const hasRequiredRole = (role: string): boolean =>
-    Object.values(grantedRoles.resourceRoles).some((roles) =>
+  const hasRequiredRole = (role: string): boolean => {
+    // Check realm-level roles
+    const hasRealmRole = grantedRoles.realmRoles.includes(role);
+    // Check client-level (resource) roles
+    const hasResourceRole = Object.values(grantedRoles.resourceRoles).some((roles) =>
       roles.includes(role));
+    return hasRealmRole || hasResourceRole;
+  };
 
   if (authenticated && hasRequiredRole(requiredRole)) {
     return true;

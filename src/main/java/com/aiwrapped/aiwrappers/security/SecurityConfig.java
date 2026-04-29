@@ -38,9 +38,9 @@ public class SecurityConfig {
             }))
             .authorizeHttpRequests(requests -> requests
                 .requestMatchers("/api/all/**").permitAll()
-                .requestMatchers(HttpMethod.GET, "/api/getbyid/**").hasAnyAuthority("ADMIN", "USER")
-                .requestMatchers(HttpMethod.PUT, "/api/updateprod/**").hasAuthority("ADMIN")
-                .requestMatchers(HttpMethod.DELETE, "/api/delprod/**").hasAuthority("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/api/getbyid/**").hasAnyAuthority("admin", "user")
+                .requestMatchers(HttpMethod.PUT, "/api/updateprod/**").hasAuthority("admin")
+                .requestMatchers(HttpMethod.DELETE, "/api/delprod/**").hasAuthority("admin")
                 .requestMatchers("/api/image/**", "/api/cat/**", "/error").permitAll()
                 .anyRequest().authenticated()
             )
