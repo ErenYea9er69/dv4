@@ -1,14 +1,10 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-forbidden',
   standalone: true,
-  template: `
-    <div class="container mt-5">
-      <div class="alert alert-danger" role="alert">
-        <strong>Vous n’êtes pas autorisé…</strong>
-      </div>
-    </div>
-  `,
+  imports: [RouterLink],
+  templateUrl: './forbidden.html',
 })
 export class Forbidden {}

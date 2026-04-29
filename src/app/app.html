@@ -11,41 +11,38 @@
                     <a class="nav-link active" aria-current="page" routerLink="/aiWrappers">Home</a>
                 </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownModels" role="button"
                         data-bs-toggle="dropdown" aria-expanded="false">
                         Modèles
                     </a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        @if(authService.isAdmin()) {
-                        <li><a class="dropdown-item" routerLink="/add-ai-wrapper">Ajouter</a></li>
-                        }
-                        <li><a class="dropdown-item" routerLink="/aiWrappers">Lister</a></li>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownModels">
+                        <li><a class="dropdown-item" routerLink="/add-ai-wrapper"
+                            *kaHasRoles="['ADMIN']">Ajouter</a></li>
+                        <li><a class="dropdown-item" routerLink="/aiWrappers"
+                            *kaHasRoles="['ADMIN']">Lister</a></li>
                         <li><a class="dropdown-item" routerLink="/rechercheParTheme">Recherche Par Catégorie</a>
                         </li>
                         <li><a class="dropdown-item" routerLink="/rechercheParNom">Recherche Par Nom</a></li>
-                        @if(authService.isAdmin()) {
-                        <li><a class="dropdown-item" routerLink="/liste-themes">Gérer Catégories</a></li>
-                        }
+                        <li><a class="dropdown-item" routerLink="/liste-themes"
+                            *kaHasRoles="['ADMIN']">Gérer Catégories</a></li>
                     </ul>
                 </li>
             </ul>
             <ul class="navbar-nav ms-auto m-2">
+                <li class="nav-item">
+                    <a routerLink="/profile" class="nav-link">My Profile</a>
+                </li>
                 <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" role="button"
+                    <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownAuth" role="button"
                         data-bs-toggle="dropdown" aria-expanded="false">
-                        @if(authService.isloggedIn) {
-                          [{{ authService.loggedUser }}]
-                        } @else {
-                          Connexion
-                        }
+                        Connexion
                     </a>
-                    <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                        @if(!authService.isloggedIn) {
-                          <li><a class="dropdown-item" routerLink="/login">Login</a></li>
+                    <ul class="dropdown-menu" aria-labelledby="navbarDropdownAuth">
+                        @if (!authenticated) {
+                          <li><button class="dropdown-item" (click)="login()">Login</button></li>
                         } @else {
-                          <li><a class="dropdown-item" (click)="onLogout()">Logout</a></li>
+                          <li><button class="dropdown-item" (click)="logout()">Logout</button></li>
                         }
-                        <li><a class="dropdown-item" href="#">Profile</a></li>
                     </ul>
                 </li>
             </ul>

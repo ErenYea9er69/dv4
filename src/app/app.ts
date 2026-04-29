@@ -1,27 +1,47 @@
-import { Component, signal, OnInit } from '@angular/core';
-import { RouterLink, RouterOutlet, Router } from '@angular/router';
-import { AuthService } from './services/auth';
+import { Component, effect, inject } from '@angular/core';
+import { RouterLink, RouterOutlet } from '@angular/router';
+import Keycloak from 'keycloak-js';
+import {
+  HasRolesDirective,
+  KEYCLOAK_EVENT_SIGNAL,
+  KeycloakEventType,
+  typeEventArgs,
+  ReadyArgs
+} from 'keycloak-angular';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, RouterLink],
+  imports: [RouterOutlet, RouterLink, HasRolesDirective],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App implements OnInit {
-  protected readonly title = signal('AI Wrapper Management System');
+export class App {
+  protected readonly title = 'AI Wrapper Management System';
+  authenticated = false;
+  keycloakStatus: string | undefined;
 
-  constructor(public authService: AuthService, private router: Router) {}
+  private readonly keycloak = inject(Keycloak);
+  private readonly keycloakSignal = inject(KEYCLOAK_EVENT_SIGNAL);
 
-  onLogout() {
-    this.authService.logout();
+  constructor() {
+    effect(() => {
+      const keycloakEvent = this.keycloakSignal();
+      this.keycloakStatus = keycloakEvent.type;
+      if (keycloakEvent.type === KeycloakEventType.Ready) {
+        this.authenticated = typeEventArgs<ReadyArgs>(keycloakEvent.args);
+      }
+      if (keycloakEvent.type === KeycloakEventType.AuthLogout) {
+        this.authenticated = false;
+      }
+    });
   }
 
-  ngOnInit() {
-    this.authService.loadToken();
-    if (this.authService.getToken() == null || this.authService.isTokenExpired()) {
-      this.router.navigate(['/login']);
-    }
+  login() {
+    this.keycloak.login();
+  }
+
+  logout() {
+    this.keycloak.logout();
   }
 }

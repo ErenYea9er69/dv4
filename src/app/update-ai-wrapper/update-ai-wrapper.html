@@ -52,7 +52,7 @@
             }
         </div>
 
-        <!-- Current image from filesystem -->
+        
         <div class="col-sm-12 col-md-12 col-lg-12 mt-3" *ngIf="currentAIWrapper.idWrapper">
             <label class="mb-2">Image actuelle :</label>
             <div>
@@ -72,7 +72,7 @@
             <button type="submit" (click)="updateAIWrapper()" class="btn btn-primary" [disabled]="wrapperForm.invalid">Modifier le Modèle</button>
         </div>
 
-        <!-- DB Image Gallery (secondary) -->
+        
         <div class="card shadow mb-4 mt-3" *ngIf="currentAIWrapper.images && currentAIWrapper.images.length > 0">
             <div class="card-header">Images supplémentaires (base de données)</div>
             <div class="card-body">
@@ -101,7 +101,7 @@
             </div>
         </div>
 
-        <!-- Add to DB gallery -->
+        
         <div class="mt-2">
             <button type="button" (click)="onAddImageAIWrapper()" class="btn btn-success btn-sm">Ajouter Image (galerie DB)</button>
         </div>

@@ -1,4 +1,3 @@
-C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\security\JWTAuthorizationFilter.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\security\SecurityConfig.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\entities\AIWrapperProjection.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\entities\Image.java
@@ -14,7 +13,7 @@ C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\repos\A
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\config\GlobalExceptionHandler.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\restcontrollers\AIWrapperRESTController.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\restcontrollers\AIThemeRESTController.java
-C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\security\SecParams.java
+C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\security\KeycloakRoleConverter.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\service\AIWrapperServiceImpl.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\config\DatabaseConfig.java
 C:\Users\bmh\Desktop\AI_Model-tp3\src\main\java\com\aiwrapped\aiwrappers\service\AIWrapperService.java

@@ -31,6 +31,8 @@
     "@angular/router": "^20.3.0",
     "@auth0/angular-jwt": "^5.2.0",
     "bootstrap": "^5.3.3",
+    "keycloak-angular": "^21.0.0",
+    "keycloak-js": "^26.2.4",
     "ngx-toastr": "^20.0.5",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"

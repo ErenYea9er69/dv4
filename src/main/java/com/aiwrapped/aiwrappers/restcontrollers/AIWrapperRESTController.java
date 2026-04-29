@@ -2,7 +2,9 @@ package com.aiwrapped.aiwrappers.restcontrollers;
 
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.CrossOrigin;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,6 +20,11 @@ public class AIWrapperRESTController {
 
     @Autowired
     AIWrapperService aiWrapperService;
+
+    @GetMapping("/auth")
+    public Authentication getAuth(Authentication auth) {
+        return auth;
+    }
 
     @RequestMapping(path = "all", method = RequestMethod.GET)
     public List<AIWrapperDTO> getAllAIWrappers() {

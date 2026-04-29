@@ -1,5 +1,5 @@
 <div class="container">
-  <!-- Search by Name (API) -->
+  
   <form class="form-inline mt-2">
     <div class="form-group mx-sm-3 mb-2">
       <label>Nom Produit</label>
@@ -10,7 +10,7 @@
 
   <hr />
 
-  <!-- Search by Typing (KeyUp) -->
+  
   <form class="form-inline mt-2">
     <div class="form-group mx-sm-3 mb-2">
       <label>Nom Produit en tapant (KeyUp)</label>
@@ -20,7 +20,7 @@
 
   <hr />
 
-  <!-- Search by Pipe -->
+  
   <form class="form-inline mt-2">
     <div class="form-group mx-sm-3 mb-2">
       <label>Nom Produit en tapant (Pipe)</label>
@@ -48,10 +48,7 @@
             <td>{{ model.prixWrapper }}</td>
             <td>{{ model.dateCreation | date:'dd/MM/yyyy' }}</td>
             <td>{{ model.aiTheme?.nomTheme }}</td>
-            <!--
-            <td><a class="btn btn-danger" (click)="supprimerAIWrapper(model)">Supprimer</a></td>
-            <td><a class="btn btn-success" [routerLink]="['/updateAIWrapper', model.idWrapper]">Modifier</a></td>
-            -->
+            
           </tr>
           }
         </tbody>

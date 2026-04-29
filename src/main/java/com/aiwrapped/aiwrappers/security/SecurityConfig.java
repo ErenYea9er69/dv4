@@ -2,19 +2,24 @@ package com.aiwrapped.aiwrappers.security;
 
 import java.util.Collections;
 import jakarta.servlet.http.HttpServletRequest;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
-import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 
 @Configuration
 @EnableWebSecurity
 public class SecurityConfig {
+
+    @Autowired
+    KeycloakRoleConverter keycloakRoleConverter;
 
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
@@ -32,10 +37,15 @@ public class SecurityConfig {
                 }
             }))
             .authorizeHttpRequests(requests -> requests
-                .requestMatchers("/api/image/**", "/api/all", "/api/cat/**", "/error").permitAll()
+                .requestMatchers("/api/all/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/getbyid/**").hasAnyAuthority("ADMIN", "USER")
+                .requestMatchers(HttpMethod.PUT, "/api/updateprod/**").hasAuthority("ADMIN")
+                .requestMatchers(HttpMethod.DELETE, "/api/delprod/**").hasAuthority("ADMIN")
+                .requestMatchers("/api/image/**", "/api/cat/**", "/error").permitAll()
                 .anyRequest().authenticated()
             )
-            .addFilterBefore(new JWTAuthorizationFilter(), UsernamePasswordAuthenticationFilter.class);
+            .oauth2ResourceServer(ors -> ors.jwt(jwt ->
+                jwt.jwtAuthenticationConverter(keycloakRoleConverter)));
 
         return http.build();
     }
